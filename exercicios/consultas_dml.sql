@@ -58,7 +58,6 @@ UPDATE medico_especialidade
 
 /* Deleta da Tabela */
 
-
 /* Cancela consulta de Pedro I para 19-05-1783 */
 DELETE FROM agendamento
     WHERE cpf_paciente = '002' AND dh_consulta::date = DATE '1783-05-19';
@@ -95,11 +94,3 @@ DELETE FROM medico
 
 DELETE FROM pessoa 
     WHERE cpf = '004';
-
-
-
-
-
-
-
-SELECT * FROM public.medico;
