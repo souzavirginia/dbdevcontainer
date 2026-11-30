@@ -1,36 +1,23 @@
 -- 1. Listar todos os dados de todas as pessoas cadastradas.
-SELECT *
-FROM public.pessoa;
+SELECT * FROM public.pessoa;
 
 -- 2. Listar nome, e-mail e data de nascimento de todas as pessoas cadastradas.
-SELECT nome, email, data_nasc
-FROM public.pessoa;
+SELECT nome, email, data_nasc FROM public.pessoa;
 
 -- 3. Listar nome, e-mail e data de nascimento da 3a a 8a pessoa, ordenando por CPF.
--- O esquema nao registra a ordem de cadastro; o CPF fornece uma ordem deterministica.
-SELECT nome, email, data_nasc
-FROM public.pessoa
-ORDER BY cpf
-OFFSET 2
-LIMIT 6;
+SELECT nome, email, data_nasc FROM public.pessoa ORDER BY cpf OFFSET 2 LIMIT 6;
 
 -- 4. Listar nome, e-mail e idade das pessoas cadastradas.
-SELECT nome, email, DATE_PART('year', AGE(CURRENT_DATE, data_nasc)) AS idade
-FROM public.pessoa;
+SELECT nome, email, EXTRACT(year FROM AGE(CURRENT_DATE, data_nasc)) AS idade FROM public.pessoa;
 
 -- 5. Listar a quantidade de agendamentos.
-SELECT COUNT(*) AS quantidade_agendamentos
-FROM public.agendamento;
+SELECT COUNT(*) AS quantidade_agendamentos FROM public.agendamento;
 
 -- 6. Listar data/hora das consultas e valores com desconto de 5%, formatados em reais.
-SELECT dh_consulta,
-       'R$ ' || TO_CHAR(valor_consulta * 0.95, 'FM999999990.00') AS valor_com_desconto
-FROM public.agendamento;
+SELECT dh_consulta, 'R$ ' || TO_CHAR(valor_consulta * 0.95, 'FM999999990.00') AS valor_com_desconto FROM public.agendamento;
 
 -- 7. Listar CPF, nome e e-mail dos pacientes que nao possuem plano de saude.
-SELECT pe.cpf, pe.nome, pe.email
-FROM public.paciente pa
-JOIN public.pessoa pe ON pe.cpf = pa.cpf_pessoa
+SELECT pe.cpf, pe.nome, pe.email FROM public.paciente pa JOIN public.pessoa pe ON pe.cpf = pa.cpf_pessoa 
 WHERE pa.plano_saude IS FALSE;
 
 -- 8. Listar os agendamentos registrados no mesmo mes e ano da consulta.
